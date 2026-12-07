@@ -23,21 +23,36 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<style>
+  /* This page only: subtitle under the Wasatch Growth Group wordmark. */
+  .gbp-brand { flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; }
+  .gbp-brand:hover { text-decoration: none; }
+  .gbp-brand .gbp-brand-sub,
+  .gbp-brand:hover .gbp-brand-sub {
+    display: block;
+    margin-left: 22%;
+    color: #e08a45;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>
 </head>
 <body>
 <!--
-  DRAFT ONLY. Do not push, commit, or publish until Jackson approves the copy.
-
-  Branding note (not shown on the page):
-  The working name for this service has been "Stay on the Map."
-  On 2026-11-27 Jackson decided to keep this page under the
-  Wasatch Growth Group brand only. Do not add "Stay on the Map"
-  to the visible copy.
+  Header subtitle "Stay on the Map" was added 2026-12-07 at Jackson's
+  request. Wasatch Growth Group stays the main name.
 -->
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap inner">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="Wasatch Growth Group" width="180" height="46"></a>
+    <a class="brand gbp-brand" href="/">
+      <img src="/assets/logo.svg" alt="Wasatch Growth Group" width="180" height="46">
+      <span class="gbp-brand-sub">Stay on the Map</span>
+    </a>
     <nav class="nav" aria-label="Primary">
       <a href="/how-it-works/">How it works</a>
       <a href="/gbp/" aria-current="page">Google profile</a>
