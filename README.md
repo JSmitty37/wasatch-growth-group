@@ -8,7 +8,7 @@ Contractor-facing site for Wasatch Growth Group. Plain HTML and CSS, served by G
 
 ## Editing notes
 - Header, footer, and the mobile "Book a call" bar are repeated on every page. Change all pages together.
-- Every "Book a call" button links to `/book-a-call/` (from `/gbp/` it adds `?service=stay-on-the-map` to preselect the service). The form there posts to Web3Forms, which emails jackson@wasatchgrowthgroup.com. Replace `WEB3FORMS_ACCESS_KEY` in `book-a-call/index.html` with the real key.
+- Every "Book a call" button links to `/book-a-call/` (from `/gbp/` it adds `?service=stay-on-the-map` to preselect the service). The form there posts to Web3Forms, which emails jackson@wasatchgrowthgroup.com. Web3Forms account: jackson@wasatchgrowthgroup.com (form "WGG website - Book a call").
 - Update `sitemap.xml` `lastmod` when a page's content changes.
 
 ## Rules for this site
