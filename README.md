@@ -8,7 +8,7 @@ Contractor-facing site for Wasatch Growth Group. Plain HTML and CSS, served by G
 
 ## Editing notes
 - Header, footer, and the mobile "Book a call" bar are repeated on every page. Change all pages together.
-- Every "Book a call" button is a `mailto:` link to jackson@wasatchgrowthgroup.com with a subject and a short body template.
+- Every "Book a call" button links to `/book-a-call/` (from `/gbp/` it adds `?service=stay-on-the-map` to preselect the service). The form there posts to Web3Forms, which emails jackson@wasatchgrowthgroup.com. Replace `WEB3FORMS_ACCESS_KEY` in `book-a-call/index.html` with the real key.
 - Update `sitemap.xml` `lastmod` when a page's content changes.
 
 ## Rules for this site
@@ -17,6 +17,6 @@ Contractor-facing site for Wasatch Growth Group. Plain HTML and CSS, served by G
 - Never name where leads come from (no ad platforms or homeowner-facing site names).
 - No dollar amounts, guarantees, made-up stats, client counts, or years in business. Testimonials only word for word and only with the client's OK (Tyler Kaelin's quote on `/gbp/`, added 2026-12-10 at Jackson's request).
 - `/gbp/` is the Stay on the Map page: plan names (Profile Care, Map Growth) and features may appear, never prices.
-- No form backend, analytics, tracking pixels, or cookies.
+- One form only: the Book a call form via Web3Forms (approved by Jackson Dec 10, 2026). No other form backends, analytics, tracking pixels, or cookies.
 - Keep the approved lines word for word: the tagline, subtitle, services name, mission, Detect/Qualify/Deliver/Respond, "Our team organizes the opportunity. Your team executes.", and Optimize/Qualify/Execute.
 - Don't change `CNAME`.

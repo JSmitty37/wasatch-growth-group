@@ -22,6 +22,29 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
+<style>
+  /* This page only: request-a-call form. */
+  .book-form { display: grid; gap: 6px; margin-top: 8px; }
+  .book-form label { font-weight: 650; color: var(--ink); font-size: .95rem; margin-top: 8px; }
+  .book-form label span { color: var(--copper-dk); }
+  .book-form .opt { color: var(--muted); font-weight: 400; }
+  .book-form input, .book-form select, .book-form textarea {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--ink);
+    padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .book-form input:focus, .book-form select:focus, .book-form textarea:focus { outline: 2px solid var(--copper); outline-offset: 1px; border-color: var(--copper); }
+  .book-form .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .book-form .row-2 > div { display: grid; gap: 6px; }
+  .book-form button { margin-top: 16px; width: 100%; border: 0; cursor: pointer; }
+  .book-form button[disabled] { opacity: .6; cursor: wait; }
+  .book-form .hp { position: absolute; left: -9999px; }
+  .form-status { margin: 10px 0 0; font-weight: 650; }
+  .form-status.ok { color: #2f7a3e; }
+  .form-status.err { color: #b3261e; }
+  .small-print { font-size: .9rem; margin-top: 14px; }
+  @media (max-width: 520px) { .book-form .row-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .two-col .form-box { order: -1; } }
+  .mobile-cta { display: none !important; } /* the form is the call to action on this page */
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -32,7 +55,7 @@
       <a href="/how-it-works/">How it works</a>
       <a href="/gbp/">Stay on the Map</a>
       <a href="/about/">About</a>
-      <a class="btn btn-sm" href="mailto:jackson@wasatchgrowthgroup.com?subject=Book%20a%20call%20%E2%80%94%20Book%20a%20call%20page&body=Hello%2C%0A%0AI%27d%20like%20to%20book%20a%20call%20with%20Wasatch%20Growth%20Group.%0A%0ACompany%20name%3A%0ATrade%28s%29%3A%0ACities%20or%20counties%20we%20serve%3A%0ABest%20days%20and%20times%20to%20talk%3A%0APhone%20%28optional%29%3A%0A">Book a call</a>
+      <a class="btn btn-sm" href="/book-a-call/">Book a call</a>
     </nav>
   </div>
 </header>
@@ -42,7 +65,7 @@
     <div class="wrap">
       <p class="eyebrow">Book a call</p>
       <h1>Book a call with Wasatch Growth Group</h1>
-      <p>A short conversation about your trades, your service area, and whether Streamline Contracting Solutions is a fit. No pressure pitch.</p>
+      <p>A short conversation about your business, your service area, and whether we&#8217;re a fit: for our lead service, for Stay on the Map, or both. No pressure pitch.</p>
     </div>
   </section>
 
@@ -51,13 +74,14 @@
       <div>
         <h2>How to book</h2>
         <ol class="steps-mini">
-          <li>Use the button to open an email to us. The subject line and a short template are filled in for you.</li>
-          <li>Add your company name, your trades, and the cities or counties you cover.</li>
-          <li>We reply to set up a time that works for you.</li>
+          <li>Fill out the short form. It comes straight to our inbox.</li>
+          <li>Tell us what you&#8217;re interested in and the best times to reach you.</li>
+          <li>We reply within one business day to set up a time that works for you.</li>
         </ol>
         <h2>What we&#8217;ll cover</h2>
         <ul>
           <li>Your business: your services, your territory, and where it stands today</li>
+          <li>How your Google profile and AI search results look today</li>
           <li>How you get leads now and how your team follows up</li>
           <li>How much more work your crew can take on</li>
           <li>How we hand off qualified homeowner opportunities to your team</li>
@@ -65,23 +89,56 @@
           <li>Whether we can help, answered honestly</li>
         </ul>
       </div>
-      <aside class="mailto-box" aria-labelledby="book-box">
-        <h2 id="book-box">Email us to book</h2>
-        <!-- ===== SCHEDULING LINK PLACEHOLDER (hidden until a booking tool is set up) =====
-             To turn it on: replace SCHEDULING_LINK_HERE with the real booking URL, delete the
-             two comment marker lines, and change the heading above to "Book a time".
-             Keep the email button below as the fallback.
-        <p><a class="btn btn-lg" href="SCHEDULING_LINK_HERE" rel="noopener">Pick a time on our calendar</a></p>
-        <p class="or">Prefer email? Use the button below.</p>
-        ===== END SCHEDULING LINK PLACEHOLDER ===== -->
-        <p>The button opens your email app with everything filled in except your details.</p>
-        <p><a class="btn btn-lg" href="mailto:jackson@wasatchgrowthgroup.com?subject=Book%20a%20call%20%E2%80%94%20Book%20a%20call%20page&body=Hello%2C%0A%0AI%27d%20like%20to%20book%20a%20call%20with%20Wasatch%20Growth%20Group.%0A%0ACompany%20name%3A%0ATrade%28s%29%3A%0ACities%20or%20counties%20we%20serve%3A%0ABest%20days%20and%20times%20to%20talk%3A%0APhone%20%28optional%29%3A%0A">Book a call by email</a></p>
-        <p>If the button does not open an email app, write to us at:<br><a class="email" href="mailto:jackson@wasatchgrowthgroup.com">jackson@wasatchgrowthgroup.com</a></p>
+      <aside class="mailto-box form-box" aria-labelledby="book-box">
+        <h2 id="book-box">Request a call</h2>
+        <p>Takes about a minute. We reply within one business day to set a time.</p>
+        <form id="book-form" class="book-form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms delivers each submission to jackson@wasatchgrowthgroup.com. The access key is public by design. -->
+          <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="New call request from wasatchgrowthgroup.com">
+          <input type="hidden" name="from_name" value="WGG website">
+          <input type="hidden" name="redirect" value="https://wasatchgrowthgroup.com/book-a-call/?sent=1">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label for="f-service">What can we help with?</label>
+          <select id="f-service" name="service">
+            <option value="Stay on the Map (Google profile + AI visibility)">Stay on the Map (Google + AI)</option>
+            <option value="Lead service (Streamline Contracting Solutions)">Qualified homeowner leads</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+
+          <div class="row-2">
+            <div><label for="f-name">Your name <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div><label for="f-biz">Business name <span aria-hidden="true">*</span></label>
+              <input id="f-biz" name="business" type="text" autocomplete="organization" required></div>
+          </div>
+          <div class="row-2">
+            <div><label for="f-email">Email <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div><label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="row-2">
+            <div><label for="f-trade">Type of business</label>
+              <input id="f-trade" name="trade" type="text" placeholder="e.g. handyman, nail salon"></div>
+            <div><label for="f-area">Town or area</label>
+              <input id="f-area" name="area" type="text" placeholder="e.g. Layton, Davis County"></div>
+          </div>
+          <label for="f-time">Best days and times to talk</label>
+          <input id="f-time" name="best_time" type="text" placeholder="e.g. weekdays after 4">
+          <label for="f-msg">Anything we should know? <span class="opt">(optional)</span></label>
+          <textarea id="f-msg" name="message" rows="3"></textarea>
+
+          <button class="btn btn-lg" type="submit">Request a call</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="small-print">Prefer email? Write to <a class="email" href="mailto:jackson@wasatchgrowthgroup.com">jackson@wasatchgrowthgroup.com</a>.</p>
       </aside>
     </div>
   </section>
 </main>
-<aside class="mobile-cta" aria-label="Quick contact"><a class="btn" href="mailto:jackson@wasatchgrowthgroup.com?subject=Book%20a%20call%20%E2%80%94%20Book%20a%20call%20page&body=Hello%2C%0A%0AI%27d%20like%20to%20book%20a%20call%20with%20Wasatch%20Growth%20Group.%0A%0ACompany%20name%3A%0ATrade%28s%29%3A%0ACities%20or%20counties%20we%20serve%3A%0ABest%20days%20and%20times%20to%20talk%3A%0APhone%20%28optional%29%3A%0A">Book a call</a></aside>
+<aside class="mobile-cta" aria-label="Quick contact"><a class="btn" href="#book-form">Book a call</a></aside>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -114,5 +171,30 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var form = document.getElementById('book-form');
+  if (!form) return;
+  var params = new URLSearchParams(location.search);
+  if (params.get('service') === 'stay-on-the-map') form.service.selectedIndex = 0;
+  if (params.get('service') === 'leads') form.service.selectedIndex = 1;
+  var status = form.querySelector('.form-status');
+  if (params.get('sent') === '1') { status.textContent = 'Thanks! Your request is in. We\u2019ll reach out within one business day.'; status.className = 'form-status ok'; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button');
+    btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending\u2026';
+    var data = Object.fromEntries(new FormData(form));
+    fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.success) { form.reset(); status.className = 'form-status ok'; status.textContent = 'Thanks! Your request is in. We\u2019ll reach out within one business day.'; }
+        else { throw new Error(res.message || 'error'); }
+      })
+      .catch(function () { status.className = 'form-status err'; status.textContent = 'Something went wrong. Please email jackson@wasatchgrowthgroup.com instead.'; })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
