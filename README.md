@@ -16,7 +16,7 @@ Contractor-facing site for Wasatch Growth Group. Plain HTML and CSS, served by G
 - Don't make commitments about how leads are shared, resold, reserved, or found (no "one contractor only," "never resold," territory protection, or comparisons with shared-lead marketplaces). Those details belong in sales calls, not on the site.
 - Never name where leads come from (no ad platforms or homeowner-facing site names).
 - No dollar amounts, guarantees, made-up stats, client counts, or years in business. Testimonials only word for word and only with the client's OK (Tyler Kaelin's quote on `/gbp/`, website use OK'd by Tyler via Jackson 2026-12-10).
-- `/gbp/` is the Stay on the Map page: plan names (Profile Care, Map Growth) and features may appear, never prices.
+- `/gbp/` is the Stay on the Map page: plan names (GBP Essentials, Map + AI Growth, Full Presence; they match the Service Agreement) and features may appear, never prices.
 - One form only: the Book a call form via Web3Forms (approved by Jackson Dec 10, 2026). No other form backends, analytics, tracking pixels, or cookies.
 - Keep the approved lines word for word: the tagline, subtitle, services name, mission, Detect/Qualify/Deliver/Respond, "Our team organizes the opportunity. Your team executes.", and Optimize/Qualify/Execute.
 - Don't change `CNAME`.
